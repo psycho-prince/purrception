@@ -32,9 +32,15 @@ class MainActivity : ComponentActivity() {
         }
         webView.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest) {
-                val needsAudio = request.resources.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
-                if (!needsAudio || ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                    request.grant(request.resources)
+                val isLocalAppOrigin = request.origin.host == "appassets.androidplatform.net"
+                val requestsOnlyAudio = request.resources.isNotEmpty() &&
+                    request.resources.all { it == PermissionRequest.RESOURCE_AUDIO_CAPTURE }
+                if (!isLocalAppOrigin || !requestsOnlyAudio) {
+                    request.deny()
+                    return
+                }
+                if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
                 } else {
                     pendingRequest = request
                     ActivityCompat.requestPermissions(this@MainActivity, arrayOf(Manifest.permission.RECORD_AUDIO), permissionCode)
@@ -51,6 +57,12 @@ class MainActivity : ComponentActivity() {
             pendingRequest = null
             if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) request?.grant(request.resources) else request?.deny()
         }
+    }
+
+    override fun onDestroy() {
+        webView.stopLoading()
+        webView.destroy()
+        super.onDestroy()
     }
 
     @Deprecated("Deprecated in Android API")
