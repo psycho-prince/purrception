@@ -30,6 +30,8 @@ jobs:
           java-version: "17"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: "8.9"
       - name: Package web app into Android assets
         run: |
           mkdir -p android/app/src/main/assets/www
