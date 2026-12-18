@@ -19,14 +19,11 @@ Purrception records cat vocalisations, measures basic acoustic features, and com
 - Local recording-analysis history.
 - GitHub Actions workflow that builds an Android APK.
 
-## Get the Android app
+## Download the Android app
 
-1. Open **Actions** in this repository.
-2. Select the latest successful **Build Android APK** run.
-3. Download the `purrception-android-apk` artifact and extract the ZIP.
-4. Install `app-debug.apk` on your Android phone. Android may ask you to allow installs from your browser or file manager.
+Once GitHub Pages and the first successful Android build have completed, the public download page is available at **https://psycho-prince.github.io/purrception/**. It links directly to the rolling latest APK release. You can also download the `purrception-android-apk` artifact from the latest successful [Actions run](https://github.com/psycho-prince/purrception/actions/workflows/android-apk.yml). Extract the artifact ZIP and install `app-debug.apk`. Android may ask you to allow installs from your browser or file manager.
 
-A version tag (for example `v0.1.0`) also publishes the APK as a GitHub Release.
+Pushes to `main` build and publish an updated rolling `latest` APK. Version tags (for example `v0.1.0`) publish versioned GitHub Releases.
 
 ## Quick start: run the API
 
